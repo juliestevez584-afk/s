@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Práctico 2: position: static, relative, absolute, fixed, sticky</title>
+  <style>
+    :root{
+      --bg:#0f172a;        /* fondo azul oscuro */
+      --fg:#e5e7eb;        /* texto claro */
+      --muted:#94a3b8;     /* texto secundario */
+      --c1:#93c5fd;        /* celeste */
+      --c2:#a7f3d0;        /* verde */
+      --c3:#fde68a;        /* amarillo */
+      --c4:#fca5a5;        /* rojo claro */
+      --c5:#d8b4fe;        /* lila */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%; margin:0; background:var(--bg); color:var(--fg); font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial}
+    .wrap{max-width: 1000px; margin: 0 auto;}
+
+    /* ===== Sticky header (position: sticky) ===== */
+    header{
+      position: sticky; /* se "pega" cuando llega al top */
+      top: 0;
+      z-index: 20;
+      background: rgba(2,6,23,.8);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(148,163,184,.25);
+    }
+    .header-inner{display:flex; align-items:center; justify-content:space-between; padding: 14px 16px}
+    .title{font-weight:700}
+    .hint{font-size:12px; color:var(--muted)}
+
+    /* ===== Secciones de demostración ===== */
+    section{padding: 32px 16px; border-bottom: 1px dashed rgba(148,163,184,.25)}
+    h2{margin:0 0 8px; font-size: clamp(18px, 2.6vw, 24px)}
+    p{margin: 0 0 16px; color: var(--muted)}
+
+    .panel{background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 16px; min-height: 140px; position: relative}
+    .tag{display:inline-block; font-size:12px; padding:4px 8px; background: rgba(0,0,0,.35); border-radius:8px; margin-bottom: 10px}
+
+    /* ===== static (valor por defecto) ===== */
+    .static-demo .caja{ background: var(--c1); color:#0f172a; padding:12px; border-radius:10px; border:2px solid #3b82f6 }
+
+    /* ===== relative ===== */
+    .relative-demo .caja{
+      position: relative; /* se convierte en contenedor de referencia para absolute */
+      left: 16px; top: 8px; /* pequeño desplazamiento */
+      background: var(--c2); color:#064e3b; padding: 18px; border-radius: 10px; border: 2px dashed #10b981;
+    }
+
+    /* ===== absolute dentro de un contenedor relative ===== */
+    .absolute-demo .contenedor{
+      position: relative; /* referencia */
+      background: rgba(255,255,255,0.06);
+      border: 1px dashed rgba(255,255,255,0.25);
+      border-radius: 12px; padding: 18px; min-height: 140px;
+    }
+    .absolute-demo .badge{
+      position: absolute; /* se posiciona respecto al .contenedor */
+      top: 10px; right: 10px;
+      background: var(--c3); color:#1f2937; padding:6px 10px; border-radius: 999px; border: 2px solid #f59e0b; font-size: 12px; font-weight: 700;
+    }
+    .absolute-demo .foot{
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(0,0,0,.35); padding: 6px 10px; border-radius: 8px; font-size: 12px
+    }
+
+    /* ===== fixed ===== */
+    .btn-fixed{
+      position: fixed; /* permanece fijo al viewport */
+      right: 18px; bottom: 18px; z-index: 30;
+      background: var(--c4); color:#7f1d1d; border: 0; padding: 12px 14px; border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,.3);
+      font-weight: 700; cursor: pointer;
+    }
+
+    /* contenido alto para poder scrollear y ver sticky/fixed */
+    .alto{height: 60vh}
+
+    /* ===== sticky dentro de su contenedor ===== */
+    .sticky-demo .sticky-box{
+      position: sticky; top: 12px; /* se pega cuando su contenedor llega al top */
+      background: var(--c5); color:#4c1d95; border: 2px solid #8b5cf6; border-radius: 10px; padding: 12px; margin-bottom: 16px;
+    }
+
+    footer{position:relative; padding:16px; text-align:center; color: var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Header sticky -->
+  <header>
+    <div class="wrap header-inner">
+      <div class="title">Práctico 2: position</div>
+      <div class="hint">Incluye: <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code> y <code>sticky</code></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- STATIC -->
+    <section class="static-demo alto">
+      <h2>1) position: static (por defecto)</h2>
+      <p>Los elementos se colocan en el flujo normal del documento. No admiten <code>top/right/bottom/left</code>.</p>
+      <div class="panel">
+        <span class="tag">.caja { position: <strong>static</strong>; }</span>
+        <div class="caja">Soy <strong>static</strong>. Me ubico según el flujo normal.</div>
+      </div>
+    </section>
+
+    <!-- RELATIVE -->
+    <section class="relative-demo alto">
+      <h2>2) position: relative</h2>
+      <p>Permite desplazar el elemento respecto a su posición original y sirve como referencia para hijos <code>absolute</code>.</p>
+      <div class="panel">
+        <span class="tag">.caja { position: <strong>relative</strong>; left:16px; top:8px; }</span>
+        <div class="caja">Soy <strong>relative</strong>. Estoy levemente desplazada y puedo contener absolutos.</div>
+      </div>
+    </section>
+
+    <!-- ABSOLUTE -->
+    <section class="absolute-demo alto">
+      <h2>3) position: absolute</h2>
+      <p>Se posiciona respecto al ancestro posicionado más cercano (no al viewport), saliendo del flujo normal.</p>
+      <div class="panel contenedor">
+        <span class="tag">.badge { position: <strong>absolute</strong>; top:10px; right:10px; }</span>
+        <div class="badge">ABSOLUTE</div>
+        <p>Yo soy el <em>contenedor relative</em>. La insignia amarilla está colocada con <code>top/right</code>. Abajo a la izquierda hay otra etiqueta absoluta.</p>
+        <div class="foot">bottom:10px; left:10px</div>
+      </div>
+    </section>
+
+    <!-- STICKY -->
+    <section class="sticky-demo alto">
+      <h2>4) position: sticky</h2>
+      <p>Se comporta como <em>relative</em> hasta alcanzar el umbral indicado (p. ej., <code>top: 12px</code>) y luego queda "pegado" hasta salir de su contenedor.</p>
+      <div class="panel">
+        <div class="sticky-box">Soy <strong>sticky</strong> dentro de esta sección. Desplazate y verás que me quedo pegada a 12px del top.</div>
+        <p>Contenido de relleno para provocar scroll…</p>
+        <p style="height: 400px"></p>
+      </div>
+    </section>
+
+    <!-- Extra contenido para observar el botón fixed -->
+    <section class="alto">
+      <h2>5) position: fixed</h2>
+      <p>Permanece fijo respecto al <em>viewport</em>, incluso al hacer scroll. Usado comúnmente para botones flotantes.</p>
+      <div class="panel">
+        <span class="tag">.btn-fixed { position: <strong>fixed</strong>; right:18px; bottom:18px; }</span>
+        <p>Mirá el botón rojo abajo a la derecha: se mantiene visible aunque hagas scroll.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botón FIXED (flotante) -->
+  <button class="btn-fixed" onclick="window.scrollTo({top:0, behavior:'smooth'})">Volver arriba</button>
+
+  <footer>
+    Hecho para el Práctico 2 – Box Model & Position
+  </footer>
+</body>
+</html>
